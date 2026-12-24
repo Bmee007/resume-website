@@ -50,7 +50,7 @@ import AskVisuals from "./AskVisuals.astro";
 
       <div class="console-body">
         <div class="console-left">
-          <p class="t-mono console-hint">Type a question or pick a prompt. The readout updates in real time.</p>
+          <p class="t-mono console-hint">Type a question or pick a prompt. Each answer opens the chart that backs it.</p>
           <div class="ask-chips" id="ask-chips">
             <button class="ask-chip" data-prompt="How did you use Azure OpenAI in production?">Azure OpenAI in production</button>
             <button class="ask-chip" data-prompt="What is your Microsoft Dynamics 365 expertise?">D365 expertise</button>
@@ -60,7 +60,7 @@ import AskVisuals from "./AskVisuals.astro";
           </div>
           <div class="ask-input-row">
             <span class="prompt-caret t-mono" aria-hidden="true">&gt;</span>
-            <input id="ask-input" type="text" class="ask-input" placeholder="Ask Illumi about my work…" maxlength="500" autocomplete="off" aria-label="Ask a question about Borina Keo's work" />
+            <input id="ask-input" type="text" class="ask-input" placeholder="Ask Illumi about my work…" maxlength="500" autocomplete="off" enterkeyhint="send" aria-label="Ask a question about Borina Keo's work" />
             <button id="ask-send" class="ask-send" disabled aria-label="Send question">
               <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg>
             </button>
@@ -83,10 +83,11 @@ import AskVisuals from "./AskVisuals.astro";
 
         <!-- Readout: the answer, then the evidence figure it points to -->
         <div id="ask-bento" class="readout">
-          <div id="card-ai" class="answer" aria-live="polite">
+          <div id="card-ai" class="answer">
             <span class="row-tag t-mono">Response</span>
             <span id="ai-prompt-text" class="row-prompt t-mono">What can Borina Keo do for my business?</span>
             <span id="ai-response-text" class="row-response">Ask Illumi a question to see the answer in real time.</span>
+            <span id="ask-sr" class="sr-only" role="status"></span>
             <span id="ai-dots" class="ai-dots" aria-hidden="true" hidden><i></i><i></i><i></i></span>
           </div>
           <AskVisuals />
@@ -174,6 +175,8 @@ import AskVisuals from "./AskVisuals.astro";
     flex: 1; background: transparent; border: 0; outline: none;
     font-family: var(--font-display); font-weight: 300; font-size: 1.125rem; color: var(--ink);
   }
+  .ask-input-row:focus-within { border-bottom-color: var(--accent); box-shadow: 0 1px 0 var(--accent); }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .ask-input::placeholder { color: var(--ink-3); }
   .ask-send {
     width: 2.25rem; height: 2.25rem; border-radius: 50%; border: 1px solid var(--ink);

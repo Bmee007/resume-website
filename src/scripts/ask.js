@@ -1,5 +1,5 @@
 // src/scripts/ask.js — "Ask the system" live console (streams from /api/chat)
-import { gsap } from './motion/core.js';
+import { gsap, reduced } from './motion/core.js';
 import { initVisuals, showVisual, VISUALS } from './ask-visuals.js';
 
 let initialized = false;
@@ -12,6 +12,9 @@ function fadeSwap(el, apply) {
   if (!el) return;
   gsap.to(el, { opacity: 0, duration: 0.18, onComplete: () => { apply(); gsap.to(el, { opacity: 1, duration: 0.4 }); } });
 }
+
+/** Screen readers hear the finished answer once, from a hidden status node, never token by token. */
+function announce(text) { const sr = document.getElementById('ask-sr'); if (sr) sr.textContent = text || ''; }
 
 async function streamAnswer(prompt, abort) {
   const out = document.getElementById('ai-response-text');
@@ -40,7 +43,8 @@ async function streamAnswer(prompt, abort) {
             const parsed = JSON.parse(full);
             const chart = pickChart(parsed.chart) || pickChart(parsed.highlight_card);
             if (chart) showVisual(chart);
-            if (typeof parsed.text === 'string' && parsed.text && out) out.textContent = parsed.text;
+            if (typeof parsed.text === 'string' && parsed.text && out) { out.textContent = parsed.text; shown = parsed.text; }
+            announce(shown);
             if (status) status.textContent = '';
             return { ok: true };
           } catch { return { ok: shown.length > 0 }; }
@@ -92,23 +96,27 @@ async function bestQa(prompt) {
   for (const item of qa) {
     const kws = (item.keywords || []).map((k) => k.toLowerCase());
     const qt = tokens(item.question || '');
-    let score = 0;
-    for (const w of q) { if (kws.includes(w)) score += 2; else if (qt.includes(w)) score += 1; }
-    if (score > bestScore) { bestScore = score; best = item; }
+    let score = 0, hits = 0;
+    for (const w of q) { if (kws.includes(w)) { score += 2; hits++; } else if (qt.includes(w)) { score += 1; hits++; } }
+    if (hits >= 2 && score > bestScore) { bestScore = score; best = item; }   // one shared word is not a match
   }
-  return bestScore >= 2 ? best : null;
+  return bestScore >= 3 ? best : null;
 }
 const CARD_FOR = { microsoft: 'stack', behavioral: 'experience', domain: 'experience', 'agent-engineering': 'ai', 'agent-security': 'ai', 'ai-engineering': 'ai', 'how-to-ai': 'ai', research: 'ai' };
 
 async function checkHealth() {
-  const el = document.getElementById('ask-health'); const txt = document.getElementById('ask-health-text');
   try {
     const r = await fetch('/api/chat', { method: 'GET', cache: 'no-store' });
     const j = r.ok ? await r.json() : { ok: false };
     online = !!j.ok;
   } catch { online = false; }
-  if (el) el.dataset.state = online ? 'live' : 'offline';
-  if (txt) txt.textContent = online ? 'Live · GPT-4o' : 'Offline · saved answers';
+  setHealth(online);
+}
+function setHealth(isOnline) {
+  online = isOnline;
+  const el = document.getElementById('ask-health'); const txt = document.getElementById('ask-health-text');
+  if (el) el.dataset.state = isOnline ? 'live' : 'offline';
+  if (txt) txt.textContent = isOnline ? 'Live' : 'Offline · saved answers';
 }
 
 export function initAsk() {
@@ -123,6 +131,7 @@ export function initAsk() {
   const status = document.getElementById('ask-status');
   const promptEl = document.getElementById('ai-prompt-text');
   const dots = document.getElementById('ai-dots');
+  const out = document.getElementById('ai-response-text');
   let current = null;
 
   input?.addEventListener('input', () => { if (send) send.disabled = !input.value.trim(); });
@@ -164,41 +173,56 @@ export function initAsk() {
     if (promptEl) fadeSwap(promptEl, () => { promptEl.textContent = prompt; });
     showVisual(pickChart(canned.card));
     fadeSwap(document.getElementById('ai-response-text'), () => { document.getElementById('ai-response-text').textContent = canned.text; });
-    if (status) status.textContent = 'SAMPLE ANSWER · ASK YOUR OWN ABOVE';
+    if (status) status.textContent = phone() ? 'SAMPLE ANSWER BELOW · ASK YOUR OWN HERE' : 'SAMPLE ANSWER · ASK YOUR OWN ABOVE';
     document.querySelector('.ask-chip[data-prompt="' + prompt.replace(/"/g, '\\"') + '"]')?.classList.add('is-asked');
   }
 
+  const phone = () => window.innerWidth < 900;
+  function showSaved(canned, label) {
+    showVisual(pickChart(canned.card));
+    fadeSwap(out, () => { out.textContent = canned.text; });
+    announce(canned.text);
+    if (status) status.textContent = label;
+  }
   async function ask(prompt) {
-    if (current) { current.abort(); current = null; }
-    if (send) send.disabled = true;
+    if (current) current.abort();
+    const ctrl = new AbortController(); current = ctrl;      // each question owns its controller, so a superseded one can never write
+    const mine = () => current === ctrl;
     if (status) status.textContent = 'PROCESSING…';
+    announce('');
     if (promptEl) fadeSwap(promptEl, () => { promptEl.textContent = prompt; });
-    if (window.innerWidth < 900) document.getElementById('card-ai')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); // phones: the answer is far below the input
-    const canned = CANNED[prompt] || await bestQa(prompt).then((q) => (q ? { card: CARD_FOR[q.category] || 'ai', text: q.text } : null));
-    if (online === false && canned) {
-      if (status) status.textContent = '';
-      showVisual(pickChart(canned.card));
-      fadeSwap(document.getElementById('ai-response-text'), () => { document.getElementById('ai-response-text').textContent = canned.text; });
-      if (status) status.textContent = 'SAVED ANSWER · ILLUMI IS OFFLINE';
-      if (send && input?.value.trim()) send.disabled = false;
+    if (phone()) {                                           // phones: the answer is far below the input, and the keyboard covers it
+      input?.blur();
+      document.getElementById('card-ai')?.scrollIntoView({ behavior: reduced() ? 'auto' : 'smooth', block: 'start' });
+    }
+    const exact = CANNED[prompt];
+    const near = exact ? null : await bestQa(prompt);
+    if (!mine()) return;
+    const canned = exact || (near ? { card: CARD_FOR[near.category] || 'ai', text: near.text, from: near.question } : null);
+    const savedLabel = (why) => (canned?.from ? `${why} · CLOSEST SAVED ANSWER: “${canned.from}”` : why);
+    if (online === false) {
+      if (dots) dots.hidden = true;
+      if (canned) showSaved(canned, savedLabel('SAVED ANSWER · ILLUMI IS OFFLINE'));
+      else {
+        const msg = 'Illumi is offline right now and has no saved answer for that one. Try a prompt above, or ask about agents, Fabric, Power Platform, Copilot Studio, ERP, WMS, security or leadership.';
+        fadeSwap(out, () => { out.textContent = msg; }); announce(msg);
+        if (status) status.textContent = 'NO SAVED ANSWER';
+      }
+      current = null;
       return;
     }
-    if (online === false && !canned) {
-      if (status) status.textContent = '';
-      fadeSwap(document.getElementById('ai-response-text'), () => { document.getElementById('ai-response-text').textContent = 'Illumi is offline right now and has no saved answer for that one. Try a prompt above, or ask about agents, Fabric, Power Platform, Copilot Studio, ERP, WMS, security or leadership.'; });
-      if (send && input?.value.trim()) send.disabled = false;
-      return;
-    }
-    current = new AbortController();
-    const r = await streamAnswer(prompt, current);
+    const r = await streamAnswer(prompt, ctrl);
+    if (!mine()) return;                                     // a newer question took over: leave its status, dots and text alone
     current = null;
-    if (!r?.ok && !r?.aborted) {
-      const out = document.getElementById('ai-response-text');
-      if (canned) { showVisual(pickChart(canned.card)); if (out) out.textContent = canned.text; if (status) status.textContent = 'LIVE MODEL UNAVAILABLE — SHOWING A SAVED ANSWER'; }
-      else if (out) out.textContent = 'The live model is unreachable right now. Try one of the prompts above for a saved answer.';
-    }
-    if (send && input?.value.trim()) send.disabled = false;
     if (dots) dots.hidden = true;
-    if (status && status.textContent === 'PROCESSING…') status.textContent = r?.ok ? '' : 'SIGNAL LOST — TRY AGAIN';
+    if (!r?.ok) {
+      setHealth(false);                                      // the badge must not keep saying Live after a failed request
+      if (canned) showSaved(canned, savedLabel('LIVE MODEL UNAVAILABLE'));
+      else {
+        const msg = 'The live model is unreachable right now. Try one of the prompts above for a saved answer.';
+        if (out) out.textContent = msg; announce(msg);
+        if (status) status.textContent = 'SIGNAL LOST — TRY AGAIN';
+      }
+    } else if (status && status.textContent === 'PROCESSING…') status.textContent = '';
   }
 }
