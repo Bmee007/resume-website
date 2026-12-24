@@ -35,9 +35,8 @@
         "obstacle",
         "hurdle"
       ],
-      "text": "The hardest technical problem I have solved was connecting LLM agents on Azure OpenAI to order processing that ran on the legacy IBM AS/400 and Manhattan DFIO stack at Kohl & Frisch, systems that were never designed to expose structured APIs. I built the integration layer myself: ERP write-back tools with output validation, retrieval tools over the warehouse and supply chain data, and a harness with error recovery so a failed call never left a half-written order. The difficult part was getting agents to handle the exceptions that order clerks resolved by habit, which meant encoding those rules as explicit tool logic and confirmation gates rather than trusting the model to infer them. The result was a 68% reduction in manual order processing time.",
+      "text": "The hardest technical problem I have solved was connecting LLM agents to order processing that ran on the legacy IBM AS/400 and Manhattan DFIO stack at Kohl & Frisch, systems that were never designed to expose structured APIs. I built the integration layer myself: ERP write-back tools with output validation, retrieval tools over the warehouse and supply chain data, and a harness with error recovery so a failed call never left a half-written order. The difficult part was getting agents to handle the exceptions that order clerks resolved by habit, which meant encoding those rules as explicit tool logic and confirmation gates rather than trusting the model to infer them. The result was a 68% reduction in manual order processing time.",
       "highlights": [
-        "Azure OpenAI",
         "68% less manual order time",
         "integration layer",
         "ERP write-back",
@@ -682,10 +681,9 @@
         "infrastructure",
         "platform"
       ],
-      "text": "Python is the core, with Azure OpenAI (GPT-4o) and Claude as my primary LLM APIs and Google Gemini in the evaluation mix. LangChain handles tool orchestration in production, wrapped in my own harness layer for observability, error recovery, and authorization. For self-hosted inference I run OpenCode, an OpenAI-compatible server, serving NousResearch Hermes locally or on a VPS; retrieval is RAG with vector search, and quality is tracked with LLM-as-judge evaluation and hallucination rate monitoring. On the Microsoft side, Power Automate, AI Builder, and Copilot Studio cover the workflow integrations that do not need a custom agent. The bar for anything in this stack is that it survives a bad tool call without a human having to intervene.",
+      "text": "Python is the core, with GPT-4o and Claude as my primary LLM APIs and Google Gemini in the evaluation mix. LangChain handles tool orchestration in production, wrapped in my own harness layer for observability, error recovery, and authorization. For self-hosted inference I run OpenCode, an OpenAI-compatible server, serving NousResearch Hermes locally or on a VPS; retrieval is RAG with vector search, and quality is tracked with LLM-as-judge evaluation and hallucination rate monitoring. On the Microsoft side, Power Automate, AI Builder, and Copilot Studio cover the workflow integrations that do not need a custom agent. The bar for anything in this stack is that it survives a bad tool call without a human having to intervene.",
       "highlights": [
         "Python",
-        "Azure OpenAI",
         "LangChain",
         "NousResearch Hermes",
         "OpenCode"
@@ -1021,7 +1019,7 @@
         "enterprise",
         "system"
       ],
-      "text": "Integrating AI into ERP, WMS, and TMS systems is a data integration problem before it is an AI problem. At Kohl & Frisch I built the integration layers that turn data from the Manhattan DFIO WMS and from Microsoft Dynamics 365, the ERP platform, into structured inputs that Azure OpenAI agents can reason over, with ERP write-back tools validated before any record changes. The TMS integration feeds transportation data into the same supply chain agents, so forecasting and procurement decisions see carrier and delivery constraints. The ERP transformation reduced operating costs by 30%, and the AI procurement agent layered on it cut purchase cycle time by 33%.",
+      "text": "Integrating AI into ERP, WMS, and TMS systems is a data integration problem before it is an AI problem. At Kohl & Frisch I built the integration layers that turn data from the Manhattan DFIO WMS and from Microsoft Dynamics 365, the ERP platform, into structured inputs that AI agents can reason over, with ERP write-back tools validated before any record changes. The TMS integration feeds transportation data into the same supply chain agents, so forecasting and procurement decisions see carrier and delivery constraints. The ERP transformation reduced operating costs by 30%, and the AI procurement agent layered on it cut purchase cycle time by 33%.",
       "highlights": [
         "Manhattan DFIO",
         "Microsoft Dynamics ERP",

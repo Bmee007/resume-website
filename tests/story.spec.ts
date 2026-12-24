@@ -60,9 +60,9 @@ test("CHANGE-01 — change chapter teaches D365, Copilot, Claude and Gemini", as
 test("INTEL-01 — the live console has chips, an input and a readout ledger", async ({ page }) => {
   await openHome(page);
   await jumpTo(page, "#ask");
-  await expect(page.locator("#ask .ask-chip")).toHaveCount(5);
+  await expect(page.locator("#ask .ask-chip")).toHaveCount(4);
   await expect(page.locator("#ask-send")).toBeDisabled();
-  await page.fill("#ask-input", "What did you do with Azure OpenAI?");
+  await page.fill("#ask-input", "What do you build in Microsoft Fabric?");
   await expect(page.locator("#ask-send")).toBeEnabled();
   await expect(page.locator("#ask-viz [role=tab]")).toHaveCount(4);
   await expect(page.locator("#ask-viz [role=tabpanel]:visible")).toHaveCount(1);
@@ -93,7 +93,7 @@ test("RECORD-02 — spec sheet lists four columns of skill chips, not a plain li
   await expect(page.locator("#skills .spec-col")).toHaveCount(4);
   expect(await page.locator("#skills .skill-chip").count()).toBeGreaterThanOrEqual(12);
   expect(await page.locator("#skills ul li").count()).toBe(0);
-  await expect(page.locator("#skills")).toContainText("Azure OpenAI");
+  await expect(page.locator("#skills")).toContainText("Copilot Studio");
 });
 
 test("WORK-01 — case studies frame AI integrations and link to GitHub", async ({ page }) => {

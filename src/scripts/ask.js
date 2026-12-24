@@ -74,7 +74,6 @@ async function streamAnswer(prompt, abort) {
 
 // Canned answers (verified facts only) so the console never dead-ends when the model is offline.
 const CANNED = {
-  'How did you use Azure OpenAI in production?': { card: 'metric', text: 'Azure OpenAI runs inside Dynamics 365 procurement: it classifies inbound documents, matches them to purchase orders and routes approvals. Manual order-processing time fell 68% and the forecasting agents lifted accuracy 13%.' },
   'What is your Microsoft Dynamics 365 expertise?': { card: 'experience', text: 'I led the full IBM AS400 → Dynamics 365 migration for Kohl & Frisch, Canada\'s national pharmaceutical distributor: an 18-month program, a 45-person team, 30% lower operating cost, and no shipments stopped at cut-over.' },
   'Tell me about the $2.4M cost reduction you drove': { card: 'metric', text: 'The $2.4M is operational cost removed at Kohl & Frisch across three programs taken together: a formulary program, a missed-shipment program and a lead-time program. It is the combined figure for all three, not the result of any one of them.' },
   'How do you build agents in Copilot Studio?': { card: 'stack', text: 'I start from the data model and the permissions, then build the agent in Copilot Studio on top of them. Each agent is grounded in governed sources such as SharePoint, Dataverse and Microsoft Fabric, and acts through narrow Power Automate actions with confirmation before any write. I publish to Microsoft Teams and Microsoft 365 Copilot; one of these agents handles 90% of tier-1 IT queries for 2,400 staff.' },

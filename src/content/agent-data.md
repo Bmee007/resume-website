@@ -11,12 +11,12 @@
 ## Impact Metrics
 
 - $2.4M operational cost reduction, the combined result of three programs: a formulary program, a missed-shipment program, and a lead-time program
-- 68% reduction in manual order processing time
+- 68% reduction in manual order processing time, delivered through the three programs (formulary, missed-shipment, lead-time)
 - 90% of tier-1 IT queries handled by AI agent chatbot
 - 2,400 warehouse staff served across the AI agent deployment (all sites)
-- 16 operational processes automated end-to-end via agentic workflows
+- 16 operational processes automated end-to-end via agentic workflows, within the same three programs
 - Pick accuracy improved to 99.7% via WMS AI integration
-- 13% forecast accuracy improvement from LLM-powered demand-forecasting agents on ERP supply-chain data
+- 13% forecast accuracy improvement from LLM-powered demand-forecasting agents on ERP supply-chain data, within the same three programs
 - 15% warehouse throughput improvement from WMS AI optimization
 - 5% labor cost reduction from ML-driven warehouse operations models
 - 30% operational cost reduction from supply chain ERP transformation
@@ -81,7 +81,7 @@
 
 ## AI & Data Science Stack
 
-- LLM APIs & Models: Azure OpenAI, GPT-4o, Claude (Anthropic), Google Gemini, NousResearch Hermes (open-source)
+- LLM APIs & Models: GPT-4o, Claude (Anthropic), Google Gemini, NousResearch Hermes (open-source)
 - Agent frameworks: LangChain (production), actively experimenting with LlamaIndex, AutoGen, CrewAI
 - Self-hosted AI: OpenCode — self-hosted OpenAI-compatible server for local/VPS model serving
 - Python, ML/statistical modeling, data pipeline engineering
