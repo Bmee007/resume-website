@@ -28,7 +28,7 @@
 - Led 45-person cross-functional team through 18-month platform migration
 - 0 shipments stopped at the IBM AS400 to Dynamics 365 cut-over: the migration went live without interrupting operations
 - Stockouts down 14 points (indexed 100 to 86) alongside the 13% forecast accuracy improvement
-- 100% of privilege-escalation attempts blocked in red-team testing of the agent harness (agent security work)
+- 100% of hidden instructions identified in the agent security audit: every injected instruction was detected, so none slipped through. The audit's findings (any holes) were then corrected autonomously by a second agent. Describe this as identification in an audit, not as a guarantee that attacks are blocked
 
 ## Agent Engineering
 
