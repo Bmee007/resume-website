@@ -515,7 +515,7 @@
         "effective",
         "value"
       ],
-      "text": "Model accuracy is the least useful measure of an AI project; it says nothing about whether the business problem is solved. I measure success in three layers: operational (is the process faster or cheaper, in units finance can audit), adoption (are the intended users actually routing work through it), and trust (are escalations and overrides falling over time rather than rising). At Kohl & Frisch the clearest example is the IT support agent, which handles 90% of tier-1 queries; that is an adoption number, and it only holds because staff stopped routing around the system. The $2.4M reduction in operating costs from AI automation is the operational layer, and it was defined before the build, not after.",
+      "text": "Model accuracy is the least useful measure of an AI project; it says nothing about whether the business problem is solved. I measure success in three layers: operational (is the process faster or cheaper, in units finance can audit), adoption (are the intended users actually routing work through it), and trust (are escalations and overrides falling over time rather than rising). At Kohl & Frisch the clearest example is the IT support agent, which handles 90% of tier-1 queries; that is an adoption number, and it only holds because staff stopped routing around the system. The $2.4M reduction in operating costs across the formulary, missed-shipment and lead-time programs is the operational layer, and it was defined before the build, not after.",
       "highlights": [
         "90% of tier-1 queries",
         "operational, adoption, trust",
