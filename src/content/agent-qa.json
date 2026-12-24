@@ -1076,6 +1076,132 @@
         "prompt templates",
         "LLM-as-judge"
       ]
+    },
+    {
+      "id": "microsoft-001",
+      "category": "microsoft",
+      "question": "What do you build in Microsoft Fabric?",
+      "keywords": [
+        "fabric",
+        "onelake",
+        "lakehouse",
+        "medallion",
+        "pipelines",
+        "dataflows",
+        "notebooks",
+        "direct",
+        "lake",
+        "warehouse",
+        "microsoft"
+      ],
+      "text": "Microsoft Fabric is where I spend much of my day at Kohl & Frisch. I run a OneLake lakehouse in a medallion layout that brings Dynamics 365, Manhattan DFIO on the IBM AS/400 and finance data into one governed model. Data Factory pipelines and Dataflows Gen2 handle ingestion, PySpark and SQL notebooks handle transformation, and Direct Lake semantic models feed Power BI. On top of the gold layer I build Fabric data agents, so people can ask questions in plain language and get answers that use the same definitions as the reports.",
+      "highlights": [
+        "Microsoft Fabric",
+        "OneLake lakehouse",
+        "Direct Lake",
+        "Fabric data agents"
+      ]
+    },
+    {
+      "id": "microsoft-002",
+      "category": "microsoft",
+      "question": "How do you use Power BI and Copilot in Power BI?",
+      "keywords": [
+        "power",
+        "powerbi",
+        "copilot",
+        "dax",
+        "semantic",
+        "model",
+        "reports",
+        "reporting",
+        "dashboards",
+        "dashboard",
+        "rls"
+      ],
+      "text": "I own executive and operational reporting in Power BI covering vendor service level, order fill rate, inventory and warehouse throughput. The work is mostly in the semantic model: star-schema design, DAX measures, row-level security and deployment pipelines from development to production. For Copilot in Power BI I prepare the model with descriptions, synonyms and verified answers, because Copilot is only as accurate as the model it reads. Business users then ask their own questions instead of waiting for a new report.",
+      "highlights": [
+        "Power BI",
+        "Semantic models and DAX",
+        "Row-level security",
+        "Copilot in Power BI"
+      ]
+    },
+    {
+      "id": "microsoft-003",
+      "category": "microsoft",
+      "question": "What have you built with Power Platform, Power Apps and Power Pages?",
+      "keywords": [
+        "power",
+        "platform",
+        "apps",
+        "powerapps",
+        "pages",
+        "portal",
+        "portals",
+        "dataverse",
+        "automate",
+        "flows",
+        "canvas",
+        "model-driven",
+        "low-code",
+        "lowcode"
+      ],
+      "text": "I build on the whole Power Platform. Power Apps canvas and model-driven apps on Dataverse replace processes that used to run on spreadsheets and email, and Power Automate handles the approvals, exceptions and document processing behind them with AI Builder. Power Pages gives vendors and customers an external portal on the same Dataverse data, secured with web roles and table permissions. Everything ships as solutions through development, test and production environments under DLP policies.",
+      "highlights": [
+        "Power Apps",
+        "Dataverse",
+        "Power Pages portals",
+        "Power Automate + AI Builder"
+      ]
+    },
+    {
+      "id": "microsoft-004",
+      "category": "microsoft",
+      "question": "How do you build agents in Copilot Studio?",
+      "keywords": [
+        "copilot",
+        "studio",
+        "agents",
+        "agent",
+        "topics",
+        "orchestration",
+        "knowledge",
+        "actions",
+        "connectors",
+        "teams",
+        "microsoft"
+      ],
+      "text": "I start from the data model and the permissions, then build the agent in Copilot Studio on top of them. Each agent is grounded in governed knowledge sources such as SharePoint, Dataverse and Fabric, uses generative orchestration to choose between topics, and acts through narrow actions built from Power Automate flows and connectors, with confirmation before any write. I test against a fixed question set before release and monitor transcripts and escalation rates afterwards. The agents are published to Microsoft Teams and Microsoft 365 Copilot, and one of them handles 90% of tier-1 IT queries for 2,400 staff.",
+      "highlights": [
+        "Copilot Studio",
+        "Generative orchestration",
+        "Power Automate actions",
+        "90% of tier-1 IT queries"
+      ]
+    },
+    {
+      "id": "microsoft-005",
+      "category": "microsoft",
+      "question": "What does your daily work look like now?",
+      "keywords": [
+        "daily",
+        "day",
+        "now",
+        "current",
+        "currently",
+        "today",
+        "work",
+        "role",
+        "lately"
+      ],
+      "text": "My daily work is hands-on building in Microsoft Fabric, Power BI, Power Platform and Copilot Studio at Kohl & Frisch. A typical week moves between the Fabric lakehouse and semantic models, Power Apps and Power Pages on Dataverse, and the Copilot Studio agents that sit on top of that data. The common thread is that the agents and reports read from one governed model of Dynamics 365 and Manhattan DFIO data. Alongside that I continue my research on LLM memory and agent security.",
+      "highlights": [
+        "Microsoft Fabric",
+        "Power Platform",
+        "Copilot Studio",
+        "Kohl & Frisch"
+      ]
     }
   ]
 }

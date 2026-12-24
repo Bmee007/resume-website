@@ -2,6 +2,7 @@
 // ChapterIntelligence.astro — CH.03. The AI layer, plus a live console that answers from /api/chat.
 import Icon from "./Icon.astro";
 import ChartHundred from "./charts/ChartHundred.astro";
+import AskVisuals from "./AskVisuals.astro";
 ---
 <section
   id="ask" class="chapter intel"
@@ -11,7 +12,7 @@ import ChartHundred from "./charts/ChartHundred.astro";
   <span class="chapter-mark" aria-hidden="true">03</span>
 
   <div class="wrap grid-12">
-    <p class="telemetry intel-tel" data-scramble><span class="ch">CH.03</span> Intelligence · Azure OpenAI · Copilot Studio · AI Builder</p>
+    <p class="telemetry intel-tel" data-scramble><span class="ch">CH.03</span> Intelligence · Azure OpenAI · Copilot Studio · Fabric · Power Platform</p>
 
     <h2 class="t-display intel-heading" data-split>Then I taught the systems to think.</h2>
 
@@ -53,6 +54,7 @@ import ChartHundred from "./charts/ChartHundred.astro";
           <div class="ask-chips" id="ask-chips">
             <button class="ask-chip" data-prompt="How did you use Azure OpenAI in production?">Azure OpenAI in production</button>
             <button class="ask-chip" data-prompt="What is your Microsoft Dynamics 365 expertise?">D365 expertise</button>
+            <button class="ask-chip" data-prompt="How do you build agents in Copilot Studio?">Fabric, Power Platform &amp; Copilot Studio</button>
             <button class="ask-chip" data-prompt="Tell me about the $2.4M cost reduction you drove">The $2.4M</button>
             <button class="ask-chip" data-prompt="What results have you driven at Kohl & Frisch?">Results at Kohl &amp; Frisch</button>
           </div>
@@ -72,63 +74,22 @@ import ChartHundred from "./charts/ChartHundred.astro";
               <li><button type="button" class="ask-more-btn" data-prompt="How do you handle hallucinations in production LLMs?"><span class="t-mono">03</span><span class="ask-more-q">How I handle hallucinations in production</span><span class="ask-more-go" aria-hidden="true">→</span></button></li>
               <li><button type="button" class="ask-more-btn" data-prompt="Tell me about your LLM memory research."><span class="t-mono">04</span><span class="ask-more-q">My LLM memory research</span><span class="ask-more-go" aria-hidden="true">→</span></button></li>
               <li><button type="button" class="ask-more-btn" data-prompt="How do you measure ROI on AI projects?"><span class="t-mono">05</span><span class="ask-more-q">How I measure ROI on AI projects</span><span class="ask-more-go" aria-hidden="true">→</span></button></li>
+              <li><button type="button" class="ask-more-btn" data-prompt="What do you build in Microsoft Fabric?"><span class="t-mono">06</span><span class="ask-more-q">What I build in Microsoft Fabric</span><span class="ask-more-go" aria-hidden="true">→</span></button></li>
+              <li><button type="button" class="ask-more-btn" data-prompt="What have you built with Power Platform, Power Apps and Power Pages?"><span class="t-mono">07</span><span class="ask-more-q">Power Apps, Power Pages and Dataverse</span><span class="ask-more-go" aria-hidden="true">→</span></button></li>
+              <li><button type="button" class="ask-more-btn" data-prompt="How do you use Power BI and Copilot in Power BI?"><span class="t-mono">08</span><span class="ask-more-q">Power BI and Copilot in Power BI</span><span class="ask-more-go" aria-hidden="true">→</span></button></li>
             </ul>
           </div>
         </div>
 
-        <!-- Readout: one ledger, rows re-order/expand via FLIP -->
+        <!-- Readout: the answer, then the evidence figure it points to -->
         <div id="ask-bento" class="readout">
-          <div id="card-metric-big" class="readout-row is-focus" data-card="metric">
-            <span class="row-tag t-mono">Documented impact</span>
-            <div class="row-main">
-              <span id="metric-value" class="row-big">$2.4M</span>
-              <span id="metric-label" class="row-label">Operational cost reduction via AI automation</span>
-              <span id="metric-sub" class="row-sub t-mono">Across D365 + Manhattan DFIO · 3 deployments at Kohl &amp; Frisch</span>
-            </div>
-          </div>
-
-          <div id="card-ai" class="readout-row" data-card="ai" aria-live="polite">
+          <div id="card-ai" class="answer" aria-live="polite">
             <span class="row-tag t-mono">Response</span>
-            <div class="row-main">
-              <span id="ai-prompt-text" class="row-prompt t-mono">What can Borina Keo do for my business?</span>
-              <span id="ai-response-text" class="row-response">Ask Illumi a question to see the answer in real time.</span>
-              <span id="ai-dots" class="ai-dots" aria-hidden="true" hidden><i></i><i></i><i></i></span>
-            </div>
+            <span id="ai-prompt-text" class="row-prompt t-mono">What can Borina Keo do for my business?</span>
+            <span id="ai-response-text" class="row-response">Ask Illumi a question to see the answer in real time.</span>
+            <span id="ai-dots" class="ai-dots" aria-hidden="true" hidden><i></i><i></i><i></i></span>
           </div>
-
-          <div id="card-alert" class="readout-row" data-card="alert">
-            <span class="row-tag t-mono">D365 AI monitor<br /><em class="row-note">illustrative</em></span>
-            <div id="alert-list" class="row-main alert-list">
-              <div class="alert-item">
-                <span class="alert-icon" aria-hidden="true">⚡</span>
-                <span class="alert-text">Demand spike detected: SKU-7842 +340%</span>
-                <span class="alert-meta">Azure OpenAI · just now · auto-routed to procurement</span>
-              </div>
-              <div class="alert-item alert-item--ok">
-                <span class="alert-icon" aria-hidden="true">✓</span>
-                <span class="alert-text">BOL-93241 classified &amp; matched to PO</span>
-                <span class="alert-meta">GPT-4o · 8s ago · 0.24s processing</span>
-              </div>
-            </div>
-          </div>
-
-          <div id="card-yrs" class="readout-row" data-card="experience">
-            <span class="row-tag t-mono">Experience</span>
-            <div class="row-main">
-              <span class="row-big">15+</span>
-              <span class="row-label">Years of enterprise systems leadership</span>
-              <span class="row-sub t-mono">ERP · WMS · TMS · supply chain, healthcare, retail</span>
-            </div>
-          </div>
-
-          <div id="card-skills" class="readout-row" data-card="skills">
-            <span class="row-tag t-mono">Platforms<br /><em class="row-note">years hands-on</em></span>
-            <div id="skill-list" class="row-main skill-list">
-              <div class="skill-row"><span class="skill-name">Manhattan DFIO</span><span class="skill-bar"><span class="skill-fill" style="transform:scaleX(0.67)"></span></span><span class="skill-pct">since 2016</span></div>
-              <div class="skill-row"><span class="skill-name">Microsoft Dynamics 365</span><span class="skill-bar"><span class="skill-fill" style="transform:scaleX(0.47)"></span></span><span class="skill-pct">since 2019</span></div>
-              <div class="skill-row"><span class="skill-name">Azure OpenAI · Copilot</span><span class="skill-bar"><span class="skill-fill" style="transform:scaleX(0.2)"></span></span><span class="skill-pct">since 2023</span></div>
-            </div>
-          </div>
+          <AskVisuals />
         </div>
       </div>
     </div>
@@ -190,7 +151,6 @@ import ChartHundred from "./charts/ChartHundred.astro";
   .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: live 1.8s var(--ease-in-out) infinite; }
   #ask-health[data-state="offline"] .live-dot { background: var(--ink-3); animation: none; }
   #ask-health[data-state="checking"] .live-dot { background: var(--ink-3); }
-  .row-note { display: block; font-style: normal; color: var(--ink-3); opacity: 0.8; text-transform: none; letter-spacing: 0.04em; }
   @keyframes live { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
 
   .console-body { display: grid; grid-template-columns: 1fr; }
@@ -241,35 +201,9 @@ import ChartHundred from "./charts/ChartHundred.astro";
   .ask-more-btn.is-asked .ask-more-go::before { content: '✓ '; }
   @media (pointer: coarse) { .ask-more-btn { min-height: 44px; } }
 
-  /* Readout ledger */
-  .readout { display: grid; align-content: start; padding-block: 1rem; }
-  @media (max-width: 899px) { #card-yrs, #card-skills { display: none; } } /* phones: the two secondary readout rows repeat what the chapter copy already says */
-  #card-ai { min-height: 9.5rem; } /* reserve the answer height so a reply never shoves the rows below it */
-  .readout-row {
-    display: grid;
-    grid-template-columns: 9rem 1fr;
-    gap: 1rem;
-    padding: 1.25rem 0;
-    border-bottom: 1px solid var(--line);
-    position: relative;
-    transition: padding 0.5s var(--ease-out);
-  }
-  .readout-row:last-child { border-bottom: 0; }
-  .readout-row::before {
-    content: ''; position: absolute; left: -2.5rem; top: 0; bottom: 0; width: 2px;
-    background: var(--accent); transform: scaleY(0); transform-origin: top; transition: transform 0.6s var(--ease-out);
-  }
-  .readout-row.is-focus::before { transform: scaleY(1); }
-  .readout-row.is-focus { padding: 2rem 0; }
-  .row-tag { align-self: start; padding-top: 0.2rem; }
-  .row-main { display: grid; gap: 0.35rem; }
-  .row-big {
-    font-family: var(--font-display); font-weight: 200; letter-spacing: -0.02em; line-height: 1;
-    font-size: clamp(2rem, 3.4vw, 3rem); color: var(--ink); font-variant-numeric: tabular-nums;
-  }
-  .is-focus .row-big { font-size: clamp(2.6rem, 5vw, 4.4rem); }
-  .row-label { color: var(--ink-2); font-size: 0.95rem; }
-  .row-sub { color: var(--ink-3); }
+  /* Readout: answer on top, evidence figure beneath */
+  .readout { display: grid; align-content: start; padding-block: 1rem; min-width: 0; }
+  .answer { display: grid; gap: 0.5rem; align-content: start; min-height: 11rem; padding: 1rem 0 1.5rem; border-bottom: 1px solid var(--line); } /* reserved height: a reply never shoves the figure */
   .row-prompt { color: var(--ink-3); text-transform: none; letter-spacing: 0.02em; }
   .row-response { font-weight: 300; font-size: 1.05rem; line-height: 1.6; color: var(--ink); }
   .ai-dots { display: inline-flex; gap: 4px; }
@@ -278,20 +212,7 @@ import ChartHundred from "./charts/ChartHundred.astro";
   @keyframes dot { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
 
   /* The monitor rows are re-rendered by ask.js (runtime nodes have no scope attribute), so these must be global */
-  .alert-list { gap: 0.9rem; }
-  :global(.alert-item) { display: grid; grid-template-columns: 1.25rem 1fr; column-gap: 0.5rem; }
-  :global(.alert-icon) { font-size: 0.75rem; color: var(--accent); }
-  :global(.alert-item--ok .alert-icon) { color: var(--ink-2); }
-  :global(.alert-text) { color: var(--ink); font-size: 0.95rem; }
-  :global(.alert-meta) { grid-column: 2; font-family: var(--font-mono); font-size: 0.6875rem; letter-spacing: 0.06em; color: var(--ink-3); }
 
-  .skill-list { gap: 0.7rem; }
-  .skill-row { display: grid; grid-template-columns: minmax(7rem, 1fr) 2fr auto; align-items: center; gap: 1rem; }
-  @media (max-width: 899px) { .skill-row { grid-template-columns: 1fr auto; } .skill-row .skill-bar { grid-column: 1 / -1; } }
-  .skill-name { font-size: 0.9rem; color: var(--ink-2); }
-  .skill-bar { height: 1px; background: var(--line-2); position: relative; }
-  .skill-fill { position: absolute; inset: 0; background: var(--ink); transform-origin: left; }
-  .skill-pct { font-family: var(--font-mono); font-size: 0.6875rem; color: var(--ink-3); }
 
   @media (max-width: 899px) {
     .readout-row { grid-template-columns: 1fr; gap: 0.5rem; }

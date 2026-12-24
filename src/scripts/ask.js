@@ -1,54 +1,16 @@
 // src/scripts/ask.js — "Ask the system" live console (streams from /api/chat)
-import { gsap, Flip, reduced } from './motion/core.js';
+import { gsap } from './motion/core.js';
+import { initVisuals, showVisual, VISUALS } from './ask-visuals.js';
 
 let initialized = false;
 
-function escapeHtml(str) {
-  return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-}
-
-const ROWS = { metric: 'card-metric-big', alert: 'card-alert', experience: 'card-yrs', skills: 'card-skills', ai: 'card-ai' };
-
-function focusRow(key) {
-  const rows = document.querySelectorAll('#ask-bento .readout-row');
-  if (!rows.length || !ROWS[key]) return;
-  const apply = () => {
-    rows.forEach((r) => r.classList.remove('is-focus'));
-    document.getElementById(ROWS[key])?.classList.add('is-focus');
-  };
-  if (reduced()) { apply(); return; }
-  const state = Flip.getState(rows);
-  apply();
-  Flip.from(state, { duration: 0.7, ease: 'expo.out', nested: true });
-}
+/** Legacy card names (older model replies, saved-answer categories) → the evidence figure that backs them. */
+const CHART_FOR_CARD = { metric: 'impact', alert: 'stack', experience: 'career', skills: 'stack', ai: 'agent' };
+const pickChart = (v) => (VISUALS.includes(v) ? v : CHART_FOR_CARD[v] || null);
 
 function fadeSwap(el, apply) {
   if (!el) return;
   gsap.to(el, { opacity: 0, duration: 0.18, onComplete: () => { apply(); gsap.to(el, { opacity: 1, duration: 0.4 }); } });
-}
-
-function updateReadout(u) {
-  if (!u) return;
-  if (u.metric) {
-    const { value, label, sub } = u.metric;
-    if (value) fadeSwap(document.getElementById('metric-value'), () => { document.getElementById('metric-value').textContent = value; });
-    if (label) fadeSwap(document.getElementById('metric-label'), () => { document.getElementById('metric-label').textContent = label; });
-    if (sub) fadeSwap(document.getElementById('metric-sub'), () => { document.getElementById('metric-sub').textContent = sub; });
-  }
-  if (Array.isArray(u.alert_items)) {
-    const list = document.getElementById('alert-list');
-    fadeSwap(list, () => {
-      list.innerHTML = u.alert_items.map((it, i) => `
-        <div class="alert-item${i > 0 ? ' alert-item--ok' : ''}">
-          <span class="alert-icon" aria-hidden="true">${escapeHtml(it.icon)}</span>
-          <span class="alert-text">${escapeHtml(it.text)}</span>
-          <span class="alert-meta">${escapeHtml(it.meta)}</span>
-        </div>`).join('');
-    });
-  }
-  if (u.ai_response) {
-    fadeSwap(document.getElementById('ai-response-text'), () => { document.getElementById('ai-response-text').textContent = u.ai_response; });
-  }
 }
 
 async function streamAnswer(prompt, abort) {
@@ -76,8 +38,9 @@ async function streamAnswer(prompt, abort) {
           if (dots) dots.hidden = true;
           try {
             const parsed = JSON.parse(full);
-            if (parsed.highlight_card) focusRow(parsed.highlight_card);
-            if (parsed.updates) updateReadout(parsed.updates);
+            const chart = pickChart(parsed.chart) || pickChart(parsed.highlight_card);
+            if (chart) showVisual(chart);
+            if (typeof parsed.text === 'string' && parsed.text && out) out.textContent = parsed.text;
             if (status) status.textContent = '';
             return { ok: true };
           } catch { return { ok: shown.length > 0 }; }
@@ -107,14 +70,15 @@ async function streamAnswer(prompt, abort) {
 
 // Canned answers (verified facts only) so the console never dead-ends when the model is offline.
 const CANNED = {
-  'How did you use Azure OpenAI in production?': { card: 'alert', text: 'Azure OpenAI runs inside Dynamics 365 procurement: it classifies inbound documents, matches them to purchase orders and routes approvals. Manual order-processing time fell 68% and the forecasting agents lifted accuracy 13%.' },
+  'How did you use Azure OpenAI in production?': { card: 'metric', text: 'Azure OpenAI runs inside Dynamics 365 procurement: it classifies inbound documents, matches them to purchase orders and routes approvals. Manual order-processing time fell 68% and the forecasting agents lifted accuracy 13%.' },
   'What is your Microsoft Dynamics 365 expertise?': { card: 'experience', text: 'I led the full IBM AS400 → Dynamics 365 migration for Kohl & Frisch, Canada\'s national pharmaceutical distributor: an 18-month program, a 45-person team, 30% lower operating cost, and no shipments stopped at cut-over.' },
   'Tell me about the $2.4M cost reduction you drove': { card: 'metric', text: '$2.4M of operational cost removed across three enterprise deployments: D365 procurement automation, DFIO pick-path optimisation, and a Copilot Studio assistant that now handles 90% of tier-1 IT queries for 2,400 staff.' },
+  'How do you build agents in Copilot Studio?': { card: 'stack', text: 'I start from the data model and the permissions, then build the agent in Copilot Studio on top of them. Each agent is grounded in governed sources such as SharePoint, Dataverse and Microsoft Fabric, and acts through narrow Power Automate actions with confirmation before any write. I publish to Microsoft Teams and Microsoft 365 Copilot; one of these agents handles 90% of tier-1 IT queries for 2,400 staff.' },
   'What results have you driven at Kohl & Frisch?': { card: 'metric', text: 'Seven distribution centres on one ERP and WMS, 99.7% pick accuracy, +15% throughput, −5% labour cost per order, 16 processes automated end-to-end by agents, and $2.4M in operational savings.' },
 };
 let online = null;
 let qaPromise = null;
-/** Upstream Q&A (45 verified answers). Loaded only when needed so it stays out of the main bundle. */
+/** Upstream Q&A (saved answers). Loaded only when needed so it stays out of the main bundle. */
 function loadQa() {
   if (!qaPromise) qaPromise = import('../content/agent-qa.json').then((m) => (m.default || m).questions || []).catch(() => []);
   return qaPromise;
@@ -134,7 +98,7 @@ async function bestQa(prompt) {
   }
   return bestScore >= 2 ? best : null;
 }
-const CARD_FOR = { behavioral: 'experience', domain: 'experience', 'agent-engineering': 'ai', 'agent-security': 'ai', 'ai-engineering': 'ai', 'how-to-ai': 'ai', research: 'ai' };
+const CARD_FOR = { microsoft: 'stack', behavioral: 'experience', domain: 'experience', 'agent-engineering': 'ai', 'agent-security': 'ai', 'ai-engineering': 'ai', 'how-to-ai': 'ai', research: 'ai' };
 
 async function checkHealth() {
   const el = document.getElementById('ask-health'); const txt = document.getElementById('ask-health-text');
@@ -151,6 +115,7 @@ export function initAsk() {
   const root = document.getElementById('ask-bento');
   if (!root || initialized) return;
   initialized = true;
+  initVisuals();
   checkHealth();
 
   const input = document.getElementById('ask-input');
@@ -197,7 +162,7 @@ export function initAsk() {
     if (touched) { return; }
     input.value = prompt; if (send) send.disabled = false;
     if (promptEl) fadeSwap(promptEl, () => { promptEl.textContent = prompt; });
-    focusRow(canned.card);
+    showVisual(pickChart(canned.card));
     fadeSwap(document.getElementById('ai-response-text'), () => { document.getElementById('ai-response-text').textContent = canned.text; });
     if (status) status.textContent = 'SAMPLE ANSWER · ASK YOUR OWN ABOVE';
     document.querySelector('.ask-chip[data-prompt="' + prompt.replace(/"/g, '\\"') + '"]')?.classList.add('is-asked');
@@ -212,7 +177,7 @@ export function initAsk() {
     const canned = CANNED[prompt] || await bestQa(prompt).then((q) => (q ? { card: CARD_FOR[q.category] || 'ai', text: q.text } : null));
     if (online === false && canned) {
       if (status) status.textContent = '';
-      focusRow(canned.card);
+      showVisual(pickChart(canned.card));
       fadeSwap(document.getElementById('ai-response-text'), () => { document.getElementById('ai-response-text').textContent = canned.text; });
       if (status) status.textContent = 'SAVED ANSWER · ILLUMI IS OFFLINE';
       if (send && input?.value.trim()) send.disabled = false;
@@ -220,7 +185,7 @@ export function initAsk() {
     }
     if (online === false && !canned) {
       if (status) status.textContent = '';
-      fadeSwap(document.getElementById('ai-response-text'), () => { document.getElementById('ai-response-text').textContent = 'Illumi is offline right now and has no saved answer for that one. Try a prompt above, or ask about agents, ERP, WMS, forecasting, security or leadership.'; });
+      fadeSwap(document.getElementById('ai-response-text'), () => { document.getElementById('ai-response-text').textContent = 'Illumi is offline right now and has no saved answer for that one. Try a prompt above, or ask about agents, Fabric, Power Platform, Copilot Studio, ERP, WMS, security or leadership.'; });
       if (send && input?.value.trim()) send.disabled = false;
       return;
     }
@@ -229,7 +194,7 @@ export function initAsk() {
     current = null;
     if (!r?.ok && !r?.aborted) {
       const out = document.getElementById('ai-response-text');
-      if (canned) { focusRow(canned.card); if (out) out.textContent = canned.text; if (status) status.textContent = 'LIVE MODEL UNAVAILABLE — SHOWING A SAVED ANSWER'; }
+      if (canned) { showVisual(pickChart(canned.card)); if (out) out.textContent = canned.text; if (status) status.textContent = 'LIVE MODEL UNAVAILABLE — SHOWING A SAVED ANSWER'; }
       else if (out) out.textContent = 'The live model is unreachable right now. Try one of the prompts above for a saved answer.';
     }
     if (send && input?.value.trim()) send.disabled = false;

@@ -5,6 +5,7 @@
 - AI Systems Engineer and Agent Builder with formal education in data science, business analysis, and operations management
 - 15+ years spanning supply chain, healthcare, and retail ERP/WMS/TMS integration
 - Focus areas: autonomous agent architecture, LLM memory research, agent security
+- Current daily work: building data platforms, apps and AI agents on Microsoft Fabric, Power BI, Power Platform (Power Apps, Power Automate, Power Pages, Dataverse) and Copilot Studio
 - 9+ years at Kohl & Frisch across three progressive leadership roles
 
 ## Impact Metrics
@@ -57,7 +58,23 @@
 - Canada's only Canadian-owned national full-line pharmaceutical distributor, founded 1916
 - 7 distribution centres across Canada on one ERP/WMS/TMS stack: Delta (BC), Calgary, Regina, Winnipeg, Toronto, Montreal, Moncton
 - Serves chain pharmacies, independent pharmacies, clinics, and hospitals nationwide
-- Core tech stack: Manhattan DFIO WMS (IBM AS/400), Microsoft Azure, Microsoft 365, Microsoft BI
+- Core tech stack: Manhattan DFIO WMS (IBM AS/400), Microsoft Dynamics 365, Microsoft Azure, Microsoft 365, Microsoft Fabric, Power BI, Power Platform
+
+## Microsoft Fabric, Power Platform & Copilot Studio (current daily work)
+
+- Since 2024 my day-to-day work at Kohl & Frisch is hands-on building in Microsoft Fabric, Power BI, Power Platform and Copilot Studio
+- Microsoft Fabric: OneLake lakehouse in a medallion layout (bronze, silver, gold) that brings Dynamics 365, Manhattan DFIO (IBM AS/400) and finance data into one governed model
+- Fabric engineering: Data Factory pipelines and Dataflows Gen2 for ingestion, PySpark and SQL notebooks for transformation, Direct Lake semantic models for reporting
+- Fabric data agents: natural-language question answering over the gold layer, grounded in the semantic model so answers use the same definitions as the reports
+- Power BI: executive and operational reporting on vendor service level, order fill rate, inventory and warehouse throughput; semantic model design, DAX measures, row-level security, deployment pipelines
+- Copilot in Power BI: prepares semantic models for Copilot (descriptions, synonyms, verified answers) so business users can ask questions in plain language
+- Power Apps and Dataverse: canvas and model-driven apps that replace spreadsheet and email processes; Dataverse data modelling, security roles, and solution-based ALM across dev, test and production environments
+- Power Automate: approval and exception flows, document processing with AI Builder, integration with Dynamics 365 and Dataverse
+- Power Pages: external-facing portals on Dataverse for vendors and customers, secured with web roles and table permissions
+- Copilot Studio: designs and ships agents with knowledge sources (SharePoint, Dataverse, Fabric), topics, generative orchestration, and actions built from Power Automate flows and connectors; published to Microsoft Teams and Microsoft 365 Copilot
+- The Copilot Studio assistant that handles 90% of tier-1 IT queries for 2,400 staff is one of these agents
+- Agent building approach in the Microsoft stack: start from the data model and permissions, ground the agent in governed sources, give it narrow actions with confirmation on writes, test against a fixed question set before release, then monitor transcripts and escalation rates
+- Governance: Power Platform environments, data loss prevention (DLP) policies, managed solutions, and least-privilege connections for every agent and flow
 
 ## AI & Data Science Stack
 
@@ -66,7 +83,7 @@
 - Self-hosted AI: OpenCode — self-hosted OpenAI-compatible server for local/VPS model serving
 - Python, ML/statistical modeling, data pipeline engineering
 - RAG architecture, vector retrieval, LLM evaluation and monitoring
-- Power Automate, AI Builder, Microsoft Copilot Studio
+- Microsoft Fabric, Power BI, Power Apps, Power Automate, Power Pages, Dataverse, AI Builder, Microsoft Copilot Studio
 - LLM-as-judge evaluation, hallucination rate monitoring, production observability
 - Open-source first mindset — builds on and contributes to open-source AI tooling
 
@@ -81,5 +98,5 @@
 
 - 2016–2019: WMS & Operations AI Lead — deployed intelligent WMS across 7 distribution centres, AI pick optimization, ML-driven labor models
 - 2019–2023: AI & ERP Integration Lead — directed end-to-end ERP modernization, AI procurement agents, led 45-person team through 18-month migration
-- 2023–Present: AI & Agent Systems Lead — agentic workflows, LLM memory research, agent security, multi-agent orchestration
+- 2023–Present: AI & Agent Systems Lead — agentic workflows, LLM memory research, agent security, multi-agent orchestration; daily hands-on work in Microsoft Fabric, Power BI, Power Platform and Copilot Studio
 - All roles at Kohl & Frisch (healthcare/pharma distribution, Canada)

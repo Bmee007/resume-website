@@ -60,11 +60,16 @@ test("CHANGE-01 — change chapter teaches D365, Copilot, Claude and Gemini", as
 test("INTEL-01 — the live console has chips, an input and a readout ledger", async ({ page }) => {
   await openHome(page);
   await jumpTo(page, "#ask");
-  await expect(page.locator("#ask .ask-chip")).toHaveCount(4);
+  await expect(page.locator("#ask .ask-chip")).toHaveCount(5);
   await expect(page.locator("#ask-send")).toBeDisabled();
   await page.fill("#ask-input", "What did you do with Azure OpenAI?");
   await expect(page.locator("#ask-send")).toBeEnabled();
-  await expect(page.locator("#ask-bento .readout-row")).toHaveCount(5);
+  await expect(page.locator("#ask-viz [role=tab]")).toHaveCount(4);
+  await expect(page.locator("#ask-viz [role=tabpanel]:visible")).toHaveCount(1);
+  await page.locator("#viz-tab-stack").click();
+  await expect(page.locator("#viz-stack")).toBeVisible();
+  await page.locator("#viz-stack .node").first().click();
+  await expect(page.locator("#viz-stack .viz-detail strong")).toHaveText("Dynamics 365");
 });
 
 test("RECORD-01 — three roles with bullet accomplishments; two are featured", async ({ page }) => {

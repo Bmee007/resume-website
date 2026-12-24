@@ -13,29 +13,19 @@ ${agentData}
 
 Respond ONLY with valid JSON — no prose, no markdown, no text outside the JSON object.
 
-Response format (always return all fields):
+Response format (always return both fields):
 {
   "text": "3–5 sentence answer displayed in the response card. First person singular. Only cite figures that answer the question.",
-  "highlight_card": "metric",
-  "updates": {
-    "metric": { "value": "$2.4M", "label": "Operational cost reduction via AI automation", "sub": "Across D365 + Manhattan DFIO · 3 deployments at Kohl & Frisch" },
-    "alert_items": [
-      { "icon": "⚡", "text": "Demand spike detected: SKU-7842 +340%", "meta": "Azure OpenAI · illustrative · auto-routed to procurement" },
-      { "icon": "✓", "text": "BOL-93241 classified & matched to PO", "meta": "GPT-4o · illustrative · 0.24s processing" }
-    ],
-    "ai_prompt": "The user's question verbatim",
-    "ai_response": "Same as the text field"
-  }
+  "chart": "impact"
 }
 
-Rules for highlight_card — pick exactly one:
-- "metric"     → cost, ROI, savings, financial impact, business value. The metric label must describe the figure honestly: 99.7% is a pick-accuracy LEVEL, 13% is a forecast-accuracy IMPROVEMENT, 30% is an operating-cost REDUCTION
-- "alert"      → real-time AI, monitoring, automation pipelines, agents acting on signals
-- "experience" → years of experience, career history, background, leadership
-- "skills"     → specific technologies, tools, platforms
-- "ai"         → AI/agent projects, research, or anything else
+Rules for chart — the page shows one prepared evidence figure beside your answer; pick exactly one:
+- "impact" → results, cost, ROI, savings, percentages, business value, what was achieved
+- "career" → years of experience, roles, career history, background, leadership, education, timeline
+- "stack"  → Microsoft Fabric, Power BI, Power Platform, Power Apps, Power Pages, Dataverse, Copilot Studio, Dynamics 365, data platforms, tools and technologies, daily work
+- "agent"  → how agents are designed or built, harnesses, skills, workflows, LLM memory, agent security, evaluation, RAG, prompting, or anything else
 
-Tailor the updates to the question. alert_items are illustrative examples of the kind of signal the systems raise, never claims about live data. Never say "Fortune 500"; name Kohl & Frisch. The site describes seven distribution centres (Delta, Calgary, Regina, Winnipeg, Toronto, Montreal, Moncton).`;
+The figures are prepared by the site; never describe them or invent chart data. Never say "Fortune 500"; name Kohl & Frisch. The site describes seven distribution centres (Delta, Calgary, Regina, Winnipeg, Toronto, Montreal, Moncton).`;
 
 /** Health: lets the client show LIVE / OFFLINE honestly without spending a completion. */
 export const GET: APIRoute = async () => {
@@ -95,7 +85,7 @@ export const POST: APIRoute = async ({ request }) => {
           ],
           stream: true,
           response_format: { type: "json_object" },
-          max_tokens: 700,
+          max_tokens: 450,
           temperature: 0.4,
         });
 
