@@ -41,7 +41,7 @@ const lanes = [
     { label: "AI & Agent Systems Lead", from: 2023, to: NOW, how: "Agentic workflows across finance and supply chain, the Copilot Studio assistant for 2,400 staff, and research on LLM memory and agent security." },
   ] },
   { group: "Platforms, hands-on since", rows: [
-    { label: "Manhattan DFIO", from: 2016, to: NOW, how: "Warehouse management on IBM AS/400 across seven distribution centres, in use since 2016." },
+    { label: "Manhattan DFIO", from: 2016, to: NOW, how: "The Manhattan warehouse management system across seven distribution centres, in use since 2016." },
     { label: "Microsoft Dynamics 365", from: 2019, to: NOW, how: "ERP for finance, procurement and supply chain, migrated from IBM AS400 and in use since 2019." },
     { label: "Azure OpenAI · Copilot", from: 2023, to: NOW, how: "Azure OpenAI in procurement and Copilot across Microsoft 365 and D365, since 2023." },
     { label: "Fabric · Power Platform · Copilot Studio", from: 2024, to: NOW, how: "The current daily work: Fabric lakehouse and semantic models, Power BI, Power Apps and Power Pages on Dataverse, and Copilot Studio agents." },
@@ -53,7 +53,7 @@ const ticks = [2016, 2019, 2023];
 const stages = [
   { title: "Sources", nodes: [
     { id: "d365", label: "Dynamics 365", sub: "Finance · procurement · supply chain", rel: "pipe lake", how: "The ERP system of record. Its data lands in the Fabric lakehouse and its workflows are where Power Automate and the agents write back." },
-    { id: "dfio", label: "Manhattan DFIO", sub: "WMS on IBM AS/400", rel: "pipe lake", how: "Warehouse management for seven distribution centres. Ingested alongside ERP data so reports and agents see one picture." },
+    { id: "dfio", label: "Manhattan DFIO", sub: "Manhattan warehouse management", rel: "pipe lake", how: "Warehouse management for seven distribution centres. Ingested alongside ERP data so reports and agents see one picture." },
     { id: "fin", label: "Finance data", sub: "Ledgers and planning", rel: "pipe lake", how: "Finance data joins ERP and warehouse data in the same governed model." },
   ] },
   { title: "Microsoft Fabric", nodes: [
@@ -101,7 +101,7 @@ const layers = [
       <p class="t-mono">Size of change, by project · Kohl &amp; Frisch</p>
     </div>
     <div class="impact-top">
-      <p class="hero-fig"><strong>$2.4M</strong><span>operational cost removed across three enterprise deployments</span></p>
+      <p class="hero-fig"><strong>$2.4M</strong><span>operational cost removed across three programs: formulary, missed shipments and lead time</span></p>
       <div class="viz-filter" role="group" aria-label="Filter outcomes by area">
         {filters.map((f, i) => (
           <button type="button" class="filter-btn t-mono" data-filter={f.id} aria-pressed={i === 0 ? "true" : "false"}>{f.label}</button>
@@ -137,7 +137,7 @@ const layers = [
   <section class="viz-panel" id="viz-career" role="tabpanel" aria-labelledby="viz-tab-career" data-panel="career" hidden>
     <div class="viz-title">
       <h4>Roles and platforms over time</h4>
-      <p class="t-mono">2016 to now · earlier roles on request</p>
+      <p class="t-mono">15 years at Kohl &amp; Frisch · roles since 2016 shown</p>
     </div>
     <div class="gantt" style={`--t1:${pct(2019)}%;--t2:${pct(2023)}%`}>
       {lanes.map((lane) => (

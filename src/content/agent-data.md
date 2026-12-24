@@ -3,14 +3,14 @@
 ## Identity & Positioning
 
 - AI Systems Engineer and Agent Builder with formal education in data science, business analysis, and operations management
-- 15+ years spanning supply chain, healthcare, and retail ERP/WMS/TMS integration
+- 15 years at Kohl & Frisch, spanning supply chain, healthcare, and retail ERP/WMS/TMS integration
 - Focus areas: autonomous agent architecture, LLM memory research, agent security
 - Current daily work: building data platforms, apps and AI agents on Microsoft Fabric, Power BI, Power Platform (Power Apps, Power Automate, Power Pages, Dataverse) and Copilot Studio
-- 9+ years at Kohl & Frisch across three progressive leadership roles
+- The three most recent leadership roles (2016 to present) are documented below; earlier Kohl & Frisch roles are available on request
 
 ## Impact Metrics
 
-- $2.4M operational cost reduction via AI automation
+- $2.4M operational cost reduction, the combined result of three programs: a formulary program, a missed-shipment program, and a lead-time program
 - 68% reduction in manual order processing time
 - 90% of tier-1 IT queries handled by AI agent chatbot
 - 2,400 warehouse staff served across the AI agent deployment (all sites)
@@ -22,6 +22,9 @@
 - 30% operational cost reduction from supply chain ERP transformation
 - 33% purchase cycle time reduction from AI procurement agent
 - Led 45-person cross-functional team through 18-month platform migration
+- 0 shipments stopped at the IBM AS400 to Dynamics 365 cut-over: the migration went live without interrupting operations
+- Stockouts down 14 points (indexed 100 to 86) alongside the 13% forecast accuracy improvement
+- 100% of privilege-escalation attempts blocked in red-team testing of the agent harness (agent security work)
 
 ## Agent Engineering
 
@@ -58,12 +61,12 @@
 - Canada's only Canadian-owned national full-line pharmaceutical distributor, founded 1916
 - 7 distribution centres across Canada on one ERP/WMS/TMS stack: Delta (BC), Calgary, Regina, Winnipeg, Toronto, Montreal, Moncton
 - Serves chain pharmacies, independent pharmacies, clinics, and hospitals nationwide
-- Core tech stack: Manhattan DFIO WMS (IBM AS/400), Microsoft Dynamics 365, Microsoft Azure, Microsoft 365, Microsoft Fabric, Power BI, Power Platform
+- Core tech stack: Manhattan DFIO WMS (a Manhattan Associates system, not an IBM AS/400 system), Microsoft Dynamics 365, Microsoft Azure, Microsoft 365, Microsoft Fabric, Power BI, Power Platform
 
 ## Microsoft Fabric, Power Platform & Copilot Studio (current daily work)
 
 - Since 2024 my day-to-day work at Kohl & Frisch is hands-on building in Microsoft Fabric, Power BI, Power Platform and Copilot Studio
-- Microsoft Fabric: OneLake lakehouse in a medallion layout (bronze, silver, gold) that brings Dynamics 365, Manhattan DFIO (IBM AS/400) and finance data into one governed model
+- Microsoft Fabric: OneLake lakehouse in a medallion layout (bronze, silver, gold) that brings Dynamics 365, Manhattan DFIO and finance data into one governed model
 - Fabric engineering: Data Factory pipelines and Dataflows Gen2 for ingestion, PySpark and SQL notebooks for transformation, Direct Lake semantic models for reporting
 - Fabric data agents: natural-language question answering over the gold layer, grounded in the semantic model so answers use the same definitions as the reports
 - Power BI: executive and operational reporting on vendor service level, order fill rate, inventory and warehouse throughput; semantic model design, DAX measures, row-level security, deployment pipelines
@@ -99,4 +102,5 @@
 - 2016–2019: WMS & Operations AI Lead — deployed intelligent WMS across 7 distribution centres, AI pick optimization, ML-driven labor models
 - 2019–2023: AI & ERP Integration Lead — directed end-to-end ERP modernization, AI procurement agents, led 45-person team through 18-month migration
 - 2023–Present: AI & Agent Systems Lead — agentic workflows, LLM memory research, agent security, multi-agent orchestration; daily hands-on work in Microsoft Fabric, Power BI, Power Platform and Copilot Studio
-- All roles at Kohl & Frisch (healthcare/pharma distribution, Canada)
+- All roles at Kohl & Frisch (healthcare/pharma distribution, Canada), 15 years in total
+- IBM AS400 was the legacy ERP that Dynamics 365 replaced; Manhattan DFIO is the warehouse management system and is a separate Manhattan product

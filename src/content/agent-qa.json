@@ -1021,9 +1021,8 @@
         "enterprise",
         "system"
       ],
-      "text": "Integrating AI into ERP, WMS, and TMS systems is a data integration problem before it is an AI problem. At Kohl & Frisch I built the integration layers that turn data from the Manhattan DFIO WMS on IBM AS/400 and from Microsoft Dynamics 365, the ERP platform, into structured inputs that Azure OpenAI agents can reason over, with ERP write-back tools validated before any record changes. The TMS integration feeds transportation data into the same supply chain agents, so forecasting and procurement decisions see carrier and delivery constraints. The ERP transformation reduced operating costs by 30%, and the AI procurement agent layered on it cut purchase cycle time by 33%.",
+      "text": "Integrating AI into ERP, WMS, and TMS systems is a data integration problem before it is an AI problem. At Kohl & Frisch I built the integration layers that turn data from the Manhattan DFIO WMS and from Microsoft Dynamics 365, the ERP platform, into structured inputs that Azure OpenAI agents can reason over, with ERP write-back tools validated before any record changes. The TMS integration feeds transportation data into the same supply chain agents, so forecasting and procurement decisions see carrier and delivery constraints. The ERP transformation reduced operating costs by 30%, and the AI procurement agent layered on it cut purchase cycle time by 33%.",
       "highlights": [
-        "IBM AS/400",
         "Manhattan DFIO",
         "Microsoft Dynamics ERP",
         "30% operating-cost reduction",
@@ -1046,7 +1045,7 @@
         "justify",
         "impact"
       ],
-      "text": "I agree the ROI definition before the build: the cost of the current manual process, the projected cost with AI, and the delta, in dollars and hours that finance can audit rather than accuracy scores that only engineers can measure. Every AI initiative at Kohl & Frisch was framed that way, which is why the results read as business numbers: a $2.4M reduction in operating costs from AI automation, 90% of tier-1 IT queries handled by the agent, a 68% reduction in manual order processing time, and a 33% reduction in purchase cycle time from the procurement agent. I also track the cost side honestly, including inference spend and the human review time the guardrails require. If a number cannot be tied to a ledger line or a timesheet, it is not an ROI figure.",
+      "text": "I agree the ROI definition before the build: the cost of the current manual process, the projected cost with AI, and the delta, in dollars and hours that finance can audit rather than accuracy scores that only engineers can measure. Every AI initiative at Kohl & Frisch was framed that way, which is why the results read as business numbers: a $2.4M reduction in operating costs across the formulary, missed-shipment and lead-time programs, 90% of tier-1 IT queries handled by the agent, a 68% reduction in manual order processing time, and a 33% reduction in purchase cycle time from the procurement agent. I also track the cost side honestly, including inference spend and the human review time the guardrails require. If a number cannot be tied to a ledger line or a timesheet, it is not an ROI figure.",
       "highlights": [
         "$2.4M",
         "90%",
@@ -1094,7 +1093,7 @@
         "warehouse",
         "microsoft"
       ],
-      "text": "Microsoft Fabric is where I spend much of my day at Kohl & Frisch. I run a OneLake lakehouse in a medallion layout that brings Dynamics 365, Manhattan DFIO on the IBM AS/400 and finance data into one governed model. Data Factory pipelines and Dataflows Gen2 handle ingestion, PySpark and SQL notebooks handle transformation, and Direct Lake semantic models feed Power BI. On top of the gold layer I build Fabric data agents, so people can ask questions in plain language and get answers that use the same definitions as the reports.",
+      "text": "Microsoft Fabric is where I spend much of my day at Kohl & Frisch. I run a OneLake lakehouse in a medallion layout that brings Dynamics 365, Manhattan DFIO and finance data into one governed model. Data Factory pipelines and Dataflows Gen2 handle ingestion, PySpark and SQL notebooks handle transformation, and Direct Lake semantic models feed Power BI. On top of the gold layer I build Fabric data agents, so people can ask questions in plain language and get answers that use the same definitions as the reports.",
       "highlights": [
         "Microsoft Fabric",
         "OneLake lakehouse",
