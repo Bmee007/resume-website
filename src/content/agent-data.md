@@ -11,6 +11,10 @@
 ## Impact Metrics
 
 - $2.4M operational cost reduction, the combined result of three programs: a formulary program, a missed-shipment program, and a lead-time program
+  - Formulary program: keeps the list of products each pharmacy customer is set up to order in line with what is actually stocked and contracted, so orders stop failing on delisted or substituted items
+  - Missed-shipment program: flags orders at risk of missing their delivery cut-off early enough for the warehouse to act, and records why each miss happened so the cause gets fixed
+  - Lead-time program: measures real vendor lead times against the ones in the ERP and feeds the difference back into reorder points and safety stock
+  - The $2.4M is the combined figure; no per-program split is published
 - 68% reduction in manual order processing time, delivered through the three programs (formulary, missed-shipment, lead-time)
 - 90% of tier-1 IT queries handled by AI agent chatbot
 - 2,400 warehouse staff served across the AI agent deployment (all sites)
