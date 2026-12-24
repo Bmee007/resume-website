@@ -25,7 +25,7 @@ async function streamAnswer(prompt, abort) {
   if (out) out.textContent = '';
   try {
     const res = await fetch('/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt }), signal: abort.signal });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    if (!res.ok) { if (dots) dots.hidden = true; return { ok: false, status: res.status }; }
     const reader = res.body.getReader();
     const dec = new TextDecoder();
     let full = '', buf = '';
@@ -46,8 +46,8 @@ async function streamAnswer(prompt, abort) {
             if (typeof parsed.text === 'string' && parsed.text && out) { out.textContent = parsed.text; shown = parsed.text; }
             announce(shown);
             if (status) status.textContent = '';
-            return { ok: true };
-          } catch { return { ok: shown.length > 0 }; }
+            return { ok: shown.length > 0 };                 // an empty reply falls through to the saved answer
+          } catch { announce(shown); return { ok: shown.length > 0, cut: true }; }
         }
         try {
           const { delta, error } = JSON.parse(raw);
@@ -69,10 +69,11 @@ async function streamAnswer(prompt, abort) {
     if (status) status.textContent = 'SIGNAL LOST — TRY AGAIN';
     return { ok: false, error: err };
   }
-  return { ok: shown.length > 0 };
+  announce(shown);
+  return { ok: shown.length > 0, cut: true };                // the stream ended without its closing marker
 }
 
-// Canned answers (verified facts only) so the console never dead-ends when the model is offline.
+// Saved answers for the prompt chips, so the console never dead-ends when the model is offline.
 const CANNED = {
   'What is your Microsoft Dynamics 365 expertise?': { card: 'experience', text: 'I led the full IBM AS400 → Dynamics 365 migration for Kohl & Frisch, Canada\'s national pharmaceutical distributor: an 18-month program, a 45-person team, 30% lower operating cost, and no shipments stopped at cut-over.' },
   'Tell me about the $2.4M cost reduction you drove': { card: 'metric', text: 'The $2.4M is operational cost removed at Kohl & Frisch across three programs taken together: a formulary program, a missed-shipment program and a lead-time program. It is the combined figure for all three, not the result of any one of them.' },
@@ -87,17 +88,24 @@ function loadQa() {
   return qaPromise;
 }
 const STOP = new Set(['the', 'a', 'an', 'you', 'your', 'me', 'my', 'what', 'how', 'did', 'do', 'does', 'is', 'are', 'about', 'tell', 'with', 'for', 'and', 'or', 'of', 'in', 'on', 'to', 'at', 'have', 'has', 'can', 'describe', 'time', 'when']);
-const tokens = (s) => s.toLowerCase().replace(/[^a-z0-9$% ]/g, ' ').split(/\s+/).filter((w) => w.length > 2 && !STOP.has(w));
+const SHORT = new Set(['bi', 'ai', 'ml']);                // two-letter words that are real topics here
+const tokens = (s) => s.toLowerCase().replace(/[^a-z0-9$% ]/g, ' ').split(/\s+/).filter((w) => (w.length > 2 || SHORT.has(w)) && !STOP.has(w));
 async function bestQa(prompt) {
   const qa = await loadQa();
   const q = new Set(tokens(prompt));
+  // A word that is a keyword of only one or two saved answers (fabric, dataverse, wms…) identifies its answer on its own.
+  const df = new Map();
+  for (const item of qa) for (const k of new Set((item.keywords || []).map((x) => x.toLowerCase()))) df.set(k, (df.get(k) || 0) + 1);
   let best = null, bestScore = 0;
   for (const item of qa) {
     const kws = (item.keywords || []).map((k) => k.toLowerCase());
     const qt = tokens(item.question || '');
-    let score = 0, hits = 0;
-    for (const w of q) { if (kws.includes(w)) { score += 2; hits++; } else if (qt.includes(w)) { score += 1; hits++; } }
-    if (hits >= 2 && score > bestScore) { bestScore = score; best = item; }   // one shared word is not a match
+    let score = 0, hits = 0, distinctive = false;
+    for (const w of q) {
+      if (kws.includes(w)) { score += 2; hits++; if ((df.get(w) || 0) <= 2) { distinctive = true; score += 2; } }
+      else if (qt.includes(w)) { score += 1; hits++; }
+    }
+    if ((hits >= 2 || distinctive) && score > bestScore) { bestScore = score; best = item; }   // one shared generic word is not a match
   }
   return bestScore >= 3 ? best : null;
 }
@@ -159,8 +167,9 @@ export function initAsk() {
       if (!entries.some((e) => e.isIntersecting)) return;
       io.disconnect();
       setTimeout(() => { if (!touched) demo(); }, 1100);
-    }, { threshold: 0.55 });
-    io.observe(consoleEl);
+    }, { threshold: window.innerWidth < 900 ? 0.9 : 0.55 });
+    io.observe(window.innerWidth < 900 ? (document.querySelector('#ask .ask-input-row') || consoleEl) : consoleEl);   // phones: the console is taller than the screen
+    ['pointerdown', 'keydown'].forEach((ev) => document.getElementById('ask-viz')?.addEventListener(ev, () => { touched = true; }, { once: true }));
   }
   async function demo() {
     const prompt = 'What results have you driven at Kohl & Frisch?'; const canned = CANNED[prompt]; if (!canned || !input) return;
@@ -169,9 +178,11 @@ export function initAsk() {
     if (!reducedMotion) for (let i = 1; i <= prompt.length; i++) { if (touched) return; input.value = prompt.slice(0, i); await new Promise((r) => setTimeout(r, 22)); }
     if (touched) { return; }
     input.value = prompt; if (send) send.disabled = false;
+    if (touched) return;
     if (promptEl) fadeSwap(promptEl, () => { promptEl.textContent = prompt; });
     showVisual(pickChart(canned.card));
     fadeSwap(document.getElementById('ai-response-text'), () => { document.getElementById('ai-response-text').textContent = canned.text; });
+    if (status) status.setAttribute('aria-live', 'off');     // the auto-played sample is not announced
     if (status) status.textContent = phone() ? 'SAMPLE ANSWER BELOW · ASK YOUR OWN HERE' : 'SAMPLE ANSWER · ASK YOUR OWN ABOVE';
     document.querySelector('.ask-chip[data-prompt="' + prompt.replace(/"/g, '\\"') + '"]')?.classList.add('is-asked');
   }
@@ -187,7 +198,7 @@ export function initAsk() {
     if (current) current.abort();
     const ctrl = new AbortController(); current = ctrl;      // each question owns its controller, so a superseded one can never write
     const mine = () => current === ctrl;
-    if (status) status.textContent = 'PROCESSING…';
+    if (status) { status.setAttribute('aria-live', 'polite'); status.textContent = 'PROCESSING…'; }
     announce('');
     if (promptEl) fadeSwap(promptEl, () => { promptEl.textContent = prompt; });
     if (phone()) {                                           // phones: the answer is far below the input, and the keyboard covers it
@@ -197,13 +208,14 @@ export function initAsk() {
     const exact = CANNED[prompt];
     const near = exact ? null : await bestQa(prompt);
     if (!mine()) return;
-    const canned = exact || (near ? { card: CARD_FOR[near.category] || 'ai', text: near.text, from: near.question } : null);
-    const savedLabel = (why) => (canned?.from ? `${why} · CLOSEST SAVED ANSWER: “${canned.from}”` : why);
+    const canned = exact || (near ? { card: near.chart || CARD_FOR[near.category] || 'ai', text: near.text, from: near.question } : null);
+    const fuzzy = canned?.from && canned.from.trim().toLowerCase() !== prompt.trim().toLowerCase();
+    const savedLabel = (why) => (fuzzy ? `${why} · CLOSEST SAVED ANSWER: “${canned.from}”` : why);
     if (online === false) {
       if (dots) dots.hidden = true;
       if (canned) showSaved(canned, savedLabel('SAVED ANSWER · ILLUMI IS OFFLINE'));
       else {
-        const msg = 'Illumi is offline right now and has no saved answer for that one. Try a prompt above, or ask about agents, Fabric, Power Platform, Copilot Studio, ERP, WMS, security or leadership.';
+        const msg = 'Illumi is offline right now and has no saved answer for that one. Try one of the suggested prompts, or ask about Fabric, Power Platform, Copilot Studio, agents or my results.';
         fadeSwap(out, () => { out.textContent = msg; }); announce(msg);
         if (status) status.textContent = 'NO SAVED ANSWER';
       }
@@ -215,13 +227,18 @@ export function initAsk() {
     current = null;
     if (dots) dots.hidden = true;
     if (!r?.ok) {
-      setHealth(false);                                      // the badge must not keep saying Live after a failed request
-      if (canned) showSaved(canned, savedLabel('LIVE MODEL UNAVAILABLE'));
+      const busy = r?.status === 429;
+      if (!busy) { setHealth(false); online = null; }        // badge is honest about this answer; the next question still tries the live model
+      if (canned) showSaved(canned, savedLabel(busy ? 'TOO MANY QUESTIONS · WAIT A MINUTE' : 'LIVE MODEL UNAVAILABLE'));
+      else if (busy) { const msg = 'Too many questions in a short time. Give it a minute and ask again.'; if (out) out.textContent = msg; announce(msg); if (status) status.textContent = 'TOO MANY QUESTIONS · WAIT A MINUTE'; }
       else {
         const msg = 'The live model is unreachable right now. Try one of the prompts above for a saved answer.';
         if (out) out.textContent = msg; announce(msg);
         if (status) status.textContent = 'SIGNAL LOST — TRY AGAIN';
       }
-    } else if (status && status.textContent === 'PROCESSING…') status.textContent = '';
+    } else {
+      if (online !== true) setHealth(true);
+      if (status) status.textContent = r.cut ? 'ANSWER CUT SHORT — ASK AGAIN' : (status.textContent === 'PROCESSING…' ? '' : status.textContent);
+    }
   }
 }

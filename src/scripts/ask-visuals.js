@@ -17,16 +17,19 @@ function setDetail(p, title, body) {
 
 function clearSelection(p) {
   p.classList.remove('has-on');
-  p.querySelectorAll('.is-on, .is-rel').forEach((el) => el.classList.remove('is-on', 'is-rel'));
+  p.querySelectorAll('.is-on, .is-rel').forEach((el) => { el.classList.remove('is-on', 'is-rel'); el.setAttribute('aria-pressed', 'false'); });
   setDetail(p, '', '');
 }
 
 function select(item) {
   const p = item.closest('.viz-panel'); if (!p) return;
-  p.querySelectorAll('.is-on, .is-rel, .is-step').forEach((el) => el.classList.remove('is-on', 'is-rel', 'is-step'));
-  item.classList.add('is-on');
-  const rel = (item.dataset.rel || '').split(' ').filter(Boolean);
-  rel.forEach((id) => p.querySelector(`[data-node="${id}"]`)?.classList.add('is-rel'));
+  p.querySelectorAll('.is-on, .is-rel, .is-step').forEach((el) => { el.classList.remove('is-on', 'is-rel', 'is-step'); el.setAttribute('aria-pressed', 'false'); });
+  item.classList.add('is-on'); item.setAttribute('aria-pressed', 'true');
+  // Connections read both ways: a node is related if it lists the selected one or the selected one lists it.
+  const me = item.dataset.node; const mine = (item.dataset.rel || '').split(' ');
+  if (me) p.querySelectorAll('[data-node]').forEach((n) => {
+    if (n !== item && (mine.includes(n.dataset.node) || (n.dataset.rel || '').split(' ').includes(me))) n.classList.add('is-rel');
+  });
   p.classList.add('has-on');
   setDetail(p, item.dataset.detailTitle, item.dataset.detail);
   if (p.dataset.panel === 'agent') { agentTouched = true; stopSteps(); }
@@ -40,7 +43,11 @@ function startSteps() {
   if (agentTouched || reduced()) return;
   const nodes = [...(panel('agent')?.querySelectorAll('.ring-node') || [])]; if (!nodes.length) return;
   let i = 0;
-  const tick = () => { nodes.forEach((n) => n.classList.remove('is-step')); nodes[i % nodes.length].classList.add('is-step'); i++; };
+  const tick = () => {
+    nodes.forEach((n) => n.classList.remove('is-step'));
+    if (i >= nodes.length * 2) { stopSteps(); return; }     // two walks round the loop, then rest
+    nodes[i % nodes.length].classList.add('is-step'); i++;
+  };
   tick(); stepTimer = setInterval(tick, 1500);
 }
 
@@ -82,13 +89,17 @@ export function initVisuals() {
     item.addEventListener('focus', () => select(item));
     item.addEventListener('click', () => select(item));
   });
-  root.querySelectorAll('.viz-panel').forEach((p) => p.addEventListener('keydown', (e) => { if (e.key === 'Escape') clearSelection(p); }));
+  root.querySelectorAll('.viz-panel').forEach((p) => {
+    p.addEventListener('keydown', (e) => { if (e.key === 'Escape') clearSelection(p); });
+    p.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse' && !p.contains(document.activeElement)) clearSelection(p); });   // hover is a preview; click or focus keeps it
+  });
 
   // Impact filter: dims the outcomes outside the chosen area; nothing is removed or recoloured.
   const filters = [...root.querySelectorAll('.filter-btn')];
   filters.forEach((b) => b.addEventListener('click', () => {
     filters.forEach((f) => f.setAttribute('aria-pressed', f === b ? 'true' : 'false'));
     const cat = b.dataset.filter;
+    const p = b.closest('.viz-panel'); if (p) clearSelection(p);
     root.querySelectorAll('.bar-row').forEach((r) => r.classList.toggle('is-muted', cat !== 'all' && r.dataset.cat !== cat));
   }));
 }

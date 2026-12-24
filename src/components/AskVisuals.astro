@@ -111,7 +111,7 @@ const layers = [
     <ul class="bars">
       {outcomes.map((o) => (
         <li>
-          <button type="button" class="bar-row viz-item" data-cat={o.cat} data-detail-title={`${o.label} ${o.sign}${o.v}%`} data-detail={o.how}>
+          <button type="button" class="bar-row viz-item" aria-pressed="false" data-cat={o.cat} data-detail-title={`${o.label} ${o.sign}${o.v}%`} data-detail={o.how}>
             <span class="bar-label">{o.label}</span>
             <span class="bar-track"><span class="bar-fill" style={`--w:${(o.v / OUT_MAX) * 100}%`}></span></span>
             <span class="bar-val">{o.sign}{o.v}%</span>
@@ -122,7 +122,7 @@ const layers = [
     <ul class="levels">
       {levels.map((l) => (
         <li>
-          <button type="button" class="level viz-item" data-detail-title={`${l.label}: ${l.text}`} data-detail={l.how}>
+          <button type="button" class="level viz-item" aria-pressed="false" data-detail-title={`${l.label}: ${l.text}`} data-detail={l.how}>
             <span class="level-val">{l.text}</span>
             <span class="level-label">{l.label}</span>
             <span class="level-track"><span class="level-fill" style={`--w:${l.v}%`}></span></span>
@@ -130,7 +130,7 @@ const layers = [
         </li>
       ))}
     </ul>
-    <p class="viz-detail" data-default="Select a bar to see the project behind the number."><strong></strong><span>Select a bar to see the project behind the number.</span></p>
+    <p class="viz-detail" role="status" data-default="Select a bar to see the project behind the number."><strong></strong><span>Select a bar to see the project behind the number.</span></p>
   </section>
 
   <!-- 02 Career -->
@@ -146,7 +146,7 @@ const layers = [
           <ul>
             {lane.rows.map((r) => (
               <li>
-                <button type="button" class="gantt-row viz-item" data-detail-title={`${r.label} · ${r.from} to ${r.to === NOW ? "now" : r.to}`} data-detail={r.how}>
+                <button type="button" class="gantt-row viz-item" aria-pressed="false" data-detail-title={`${r.label} · ${r.from} to ${r.to === NOW ? "now" : r.to}`} data-detail={r.how}>
                   <span class="gantt-label">{r.label}</span>
                   <span class="gantt-track"><span class:list={["gantt-bar", r.to === NOW && "is-open"]} style={`--l:${pct(r.from)}%;--w:${pct(r.to) - pct(r.from)}%`}></span></span>
                   <span class="gantt-since">{r.from}{r.to === NOW ? " →" : `–${String(r.to).slice(2)}`}</span>
@@ -165,7 +165,7 @@ const layers = [
         <span class="axis-pad axis-pad--r"></span>
       </div>
     </div>
-    <p class="viz-detail" data-default="Select a row for what the role or platform involved."><strong></strong><span>Select a row for what the role or platform involved.</span></p>
+    <p class="viz-detail" role="status" data-default="Select a row for what the role or platform involved."><strong></strong><span>Select a row for what the role or platform involved.</span></p>
   </section>
 
   <!-- 03 Microsoft stack -->
@@ -181,7 +181,7 @@ const layers = [
           <div class="flow-stage">
             <p class="flow-title t-mono">{s.title}</p>
             {s.nodes.map((n) => (
-              <button type="button" class="node viz-item" data-node={n.id} data-rel={n.rel} data-detail-title={n.label} data-detail={n.how}>
+              <button type="button" class="node viz-item" aria-pressed="false" data-node={n.id} data-rel={n.rel} data-detail-title={n.label} data-detail={n.how}>
                 <span class="node-label">{n.label}</span>
                 <span class="node-sub">{n.sub}</span>
               </button>
@@ -190,11 +190,11 @@ const layers = [
         </>
       ))}
     </div>
-    <button type="button" class="node node--wide viz-item" data-node="gov" data-rel="d365 dfio fin pipe lake model bi apps agents" data-detail-title={governance.label} data-detail={governance.how}>
+    <button type="button" class="node node--wide viz-item" aria-pressed="false" data-node="gov" data-rel="d365 dfio fin pipe lake model bi apps agents" data-detail-title={governance.label} data-detail={governance.how}>
       <span class="node-label">{governance.label}</span>
       <span class="node-sub">{governance.sub}</span>
     </button>
-    <p class="viz-detail" data-default="Select a component to see what I build there and what it connects to."><strong></strong><span>Select a component to see what I build there and what it connects to.</span></p>
+    <p class="viz-detail" role="status" data-default="Select a component to see what I build there and what it connects to."><strong></strong><span>Select a component to see what I build there and what it connects to.</span></p>
   </section>
 
   <!-- 04 Agent design -->
@@ -215,13 +215,13 @@ const layers = [
           <text class="ring-centre" x="120" y="131" text-anchor="middle">loop</text>
         </svg>
         {loop.map((n, i) => (
-          <button type="button" class="ring-node viz-item" data-step={i} style={`left:${(n.x / 240) * 100}%;top:${(n.y / 240) * 100}%`} data-detail-title={`${i + 1}. ${n.label}`} data-detail={n.how}>{n.label}</button>
+          <button type="button" class="ring-node viz-item" aria-pressed="false" data-step={i} style={`left:${(n.x / 240) * 100}%;top:${(n.y / 240) * 100}%`} data-detail-title={`${i + 1}. ${n.label}`} data-detail={n.how}>{n.label}</button>
         ))}
       </div>
       <ul class="layers">
         {layers.map((l) => (
           <li>
-            <button type="button" class="layer viz-item" data-detail-title={l.label} data-detail={l.how}>
+            <button type="button" class="layer viz-item" aria-pressed="false" data-detail-title={l.label} data-detail={l.how}>
               <span class="node-label">{l.label}</span>
               <span class="node-sub">{l.sub}</span>
             </button>
@@ -229,12 +229,12 @@ const layers = [
         ))}
       </ul>
     </div>
-    <p class="viz-detail" data-default="Select a step or a layer to see what it does."><strong></strong><span>Select a step or a layer to see what it does.</span></p>
+    <p class="viz-detail" role="status" data-default="Select a step or a layer to see what it does."><strong></strong><span>Select a step or a layer to see what it does.</span></p>
   </section>
 </div>
 
 <style>
-  .viz { display: grid; gap: 1.1rem; padding-block: 1.5rem 1rem; min-width: 0; }
+  .viz { display: grid; gap: 1.1rem; padding-block: 1.5rem 1rem; min-width: 0; container-type: inline-size; }
   .viz-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1rem; }
   .viz-tag { color: var(--ink-3); }
   .viz-tabs { display: flex; flex-wrap: wrap; gap: 0.35rem; }
@@ -245,7 +245,7 @@ const layers = [
   }
   .viz-tab:hover { border-color: var(--accent); color: var(--ink); }
   .viz-tab[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
-  @media (pointer: coarse) { .viz-tab, .filter-btn { min-height: 44px; } }
+  @media (pointer: coarse) { .viz-tab, .filter-btn, .level { min-height: 44px; } }
 
   .viz-panel { display: grid; gap: 1.1rem; min-width: 0; }
   .viz-panel[hidden] { display: none; }
@@ -257,11 +257,15 @@ const layers = [
   /* Every interactive mark is a real button: hover, tap and keyboard focus all work the same way */
   .viz-item { font: inherit; color: inherit; text-align: left; background: none; border: 0; padding: 0; margin: 0; cursor: pointer; transition: opacity 0.35s var(--ease-out); }
   .viz-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
-  .viz-panel.has-on .viz-item:not(.is-on):not(.is-rel) { opacity: 0.62; }
-  .viz-item.is-muted { opacity: 0.3; }
+  /* Selection de-emphasises the other marks, never their text: labels stay at full contrast */
+  .viz-panel.has-on .viz-item:not(.is-on):not(.is-rel) :is(.bar-fill, .gantt-bar, .level-fill) { opacity: 0.45; }
+  .viz-panel.has-on :is(.node, .layer, .ring-node):not(.is-on):not(.is-rel) { border-color: var(--line); }
+  .bar-row.is-muted .bar-fill { opacity: 0.18; }
+  .bar-row.is-muted :is(.bar-label, .bar-val) { color: var(--ink-3); }
+  .bar-row.is-muted .bar-label::after { content: ' · outside filter'; font-size: 0.75rem; }
 
   .viz-detail {
-    margin: 0; min-height: 4.6rem; padding: 0.85rem 1rem; border-radius: 10px;
+    margin: 0; min-height: 6.4rem; padding: 0.85rem 1rem; border-radius: 10px;
     background: color-mix(in oklch, var(--accent) 7%, transparent); border-left: 2px solid var(--accent);
     display: grid; gap: 0.2rem; align-content: start; font-size: 0.92rem; line-height: 1.5; color: var(--ink-2);
   }
@@ -295,7 +299,7 @@ const layers = [
   .is-in .level-fill { transform: scaleX(1); }
 
   /* 02 Career */
-  .gantt { display: grid; gap: 1rem; --label: minmax(9rem, 14rem); --since: 3.6rem; }
+  .gantt { display: grid; gap: 1rem; --label: minmax(8rem, 13rem); --since: 3.6rem; }
   .lane { display: grid; gap: 0.3rem; }
   .lane-title { margin: 0; color: var(--ink-3); }
   .gantt-row { width: 100%; display: grid; grid-template-columns: var(--label) 1fr var(--since); align-items: center; gap: 0.9rem; padding: 0.45rem 0; }
@@ -349,16 +353,23 @@ const layers = [
     transition: opacity 0.35s var(--ease-out), background 0.3s, color 0.3s, border-color 0.3s, box-shadow 0.4s;
   }
   .ring-node:hover { border-color: var(--accent); }
-  .ring-node.is-on, .ring-node.is-step { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); box-shadow: 0 0 0 5px color-mix(in oklch, var(--accent) 16%, transparent); }
+  .ring-node.is-on { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); box-shadow: 0 0 0 5px color-mix(in oklch, var(--accent) 16%, transparent); }
+  .ring-node.is-step { border-color: var(--accent); box-shadow: 0 0 0 5px color-mix(in oklch, var(--accent) 16%, transparent); }   /* the idle walk-through: a ring, not a selection */
   .ring-node:focus-visible { border-radius: 50%; }
   .layers { display: grid; gap: 0.45rem; }
 
-  @media (max-width: 640px) {
+  /* A figure can be taller than the screen, so once something is selected the explanation follows the reader */
+  .viz-panel.has-on .viz-detail { position: sticky; bottom: 0.75rem; z-index: 2; background: color-mix(in oklch, var(--accent) 9%, var(--fog-0)); box-shadow: 0 10px 30px -12px color-mix(in oklch, var(--storm) 45%, transparent); }
+  /* Narrow panel (phones, and the two-column console on small laptops): label above its bar */
+  @container (max-width: 540px) {
     .bar-row, .gantt-row { grid-template-columns: 1fr auto; gap: 0.3rem 0.75rem; }
     .bar-row .bar-track, .gantt-row .gantt-track { grid-column: 1 / -1; grid-row: 2; }
     .gantt-axis { grid-template-columns: 1fr; }
     .gantt-axis .axis-pad { display: none; }
+  }
+  @media (max-width: 640px) {
     .levels { grid-template-columns: 1fr; }
+    .viz-detail { min-height: 0; }
     .flow { grid-template-columns: 1fr; }
     .flow-arrow { width: 1px; height: 1rem; margin: 0 auto; }
     .flow-arrow::after { right: -3px; top: auto; bottom: 0; transform: rotate(135deg); }

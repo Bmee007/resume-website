@@ -55,7 +55,11 @@ export const GET: APIRoute = async () => {
 export const POST: APIRoute = async ({ request, clientAddress }) => {
   // Only the site's own page may spend the model budget: refuse cross-site browser calls.
   const origin = request.headers.get("origin");
-  if (origin && new URL(origin).host !== new URL(request.url).host) return json({ error: "Forbidden" }, 403);
+  if (origin) {
+    let same = false;
+    try { same = new URL(origin).host === new URL(request.url).host; } catch { /* opaque or malformed origin */ }
+    if (!same) return json({ error: "Forbidden" }, 403);
+  }
   const site = request.headers.get("sec-fetch-site");
   if (site && site !== "same-origin") return json({ error: "Forbidden" }, 403);
   let ip = "unknown";

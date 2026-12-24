@@ -521,7 +521,8 @@
         "auditable units",
         "escalations falling",
         "$2.4M cost reduction"
-      ]
+      ],
+      "chart": "impact"
     },
     {
       "id": "behavioral-003",
@@ -687,7 +688,8 @@
         "LangChain",
         "NousResearch Hermes",
         "OpenCode"
-      ]
+      ],
+      "chart": "stack"
     },
     {
       "id": "memory-001",
@@ -1001,7 +1003,8 @@
         "99.7% pick accuracy",
         "7 distribution centres",
         "2,400 staff"
-      ]
+      ],
+      "chart": "stack"
     },
     {
       "id": "domain-002",
@@ -1025,7 +1028,8 @@
         "Microsoft Dynamics ERP",
         "30% operating-cost reduction",
         "33% purchase cycle time reduction"
-      ]
+      ],
+      "chart": "stack"
     },
     {
       "id": "domain-003",
@@ -1050,7 +1054,8 @@
         "33%",
         "finance can audit",
         "agreed upfront"
-      ]
+      ],
+      "chart": "impact"
     },
     {
       "id": "how-to-ai-001",
